@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PromptLab — Convertim la IA en un aliat per aprendre</title>
+  <meta name="description" content="PromptLab: guies de prompts per estudiar, reptes interactius de troba l'error a la IA i tallers presencials entre iguals en català per a ESO, batxillerat i cicles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contingut-principal" class="skip-link visually-hidden">Salta al contingut principal</a>
+
+  <!-- Capçalera fidel a la maqueta de PromptLab -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inici" class="brand" aria-label="PromptLab — Inici">
+        <span class="brand-mark" aria-hidden="true">PL</span>
+        <span class="brand-text">PromptLab</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Obre el menú de navegació"
+      >
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav id="nav-principal" class="primary-nav" aria-label="Principal">
+        <ul class="nav-list">
+          <li><a href="#guies">Guies</a></li>
+          <li><a href="#reptes">Reptes</a></li>
+          <li><a href="#tallers">Tallers</a></li>
+          <li><a href="#professorat">Professorat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contingut-principal" tabindex="-1">
+    <!-- SECCIÓ PRINCIPAL: PROTOTIP DE LA PÀGINA D'INICI (PART 3) -->
+    <section id="inici" class="hero-section">
+      <div class="container">
+        <div class="hero-heading">
+          <p class="hero-pill">
+            <span class="dot" aria-hidden="true"></span>
+            promptlab.cat · Gratuït i en català
+          </p>
+          <h1>Convertim la IA en un aliat per aprendre, no en un copia i enganxa</h1>
+          <p class="hero-subtitle">
+            Guies pràctiques per estudiar, reptes de <strong>«troba l'error a la IA»</strong> i tallers presencials d'una hora fets per alumnes de cicles formatius.
+          </p>
+        </div>
+
+        <!-- Les 3 targetes centrals de la maqueta -->
+        <div class="pillars-grid">
+          <!-- 1. Guies de prompts (blau suau) -->
+          <article class="pillar-card pillar-guides">
+            <div class="pillar-header">
+              <span class="pillar-badge">Estudi actiu</span>
+              <h2>Guies de prompts</h2>
+            </div>
+            <p class="pillar-lead">Prompts per estudiar sense fer trampes:</p>
+            <ul class="quick-prompts" role="list">
+              <li>
+                <button type="button" class="prompt-chip" data-copy-prompt="Explica'm aquest tema pas a pas com si tingués 16 anys, amb un exemple pràctic i sense donar-me un resum llarg per copiar.">
+                  <span>«explica-m'ho pas a pas»</span>
+                  <span class="chip-action">Copia</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="prompt-chip" data-copy-prompt="Fes-me 5 preguntes tipus examen d'aquest temari, d'una en una. Espera la meva resposta abans de corregir-me i dir-me què he de repassar.">
+                  <span>«fes-me preguntes»</span>
+                  <span class="chip-action">Copia</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="prompt-chip" data-copy-prompt="Revisa el meu exercici i assenyala on hi ha errors o passos poc clars, però NO em donis la resposta final: dona'm només una pista perquè ho corregeixi jo.">
+                  <span>«corregeix sense donar la resposta»</span>
+                  <span class="chip-action">Copia</span>
+                </button>
+              </li>
+            </ul>
+            <div class="pillar-footer">
+              <a href="#guies" class="btn btn-guide">Explora totes les guies</a>
+            </div>
+          </article>
+
+          <!-- 2. Repte central: troba l'error a la IA (groc/ambre destacat) -->
+          <article class="pillar-card pillar-challenge">
+            <div class="pillar-header">
+              <span class="pillar-badge badge-featured">Repte destacat</span>
+              <h2>Repte: troba l'error a la IA</h2>
+            </div>
+
+            <div class="ai-quote-box">
+              <span class="ai-label">La IA diu:</span>
+              <p class="ai-quote">«Una xarxa <code>/24</code> té <strong>256 hosts útils</strong>.»</p>
+            </div>
+
+            <p class="challenge-question">On s'equivoca?</p>
+
+            <div class="hero-challenge-actions">
+              <button type="button" class="btn btn-primary" id="hero-answer-btn" aria-expanded="false" aria-controls="hero-answer-panel">
+                Respon
+              </button>
+              <button type="button" class="btn btn-outline" id="hero-hint-btn" aria-expanded="false" aria-controls="hero-hint-panel">
+                Pista
+              </button>
+            </div>
+
+            <div id="hero-hint-panel" class="inline-feedback hint-box" hidden>
+              <p><strong>Pista:</strong> Una xarxa <code>/24</code> té 256 adreces IP en total (<code>2⁸</code>), però n'hi ha dues de reservades que no es poden assignar a cap ordinador. Quines són?</p>
+            </div>
+
+            <div id="hero-answer-panel" class="inline-feedback answer-panel" hidden>
+              <fieldset class="quick-options">
+                <legend>Tria on és l'error:</legend>
+                <button type="button" class="option-btn" data-hero-option="wrong-1">
+                  En una xarxa /24 només hi caben 128 adreces en total.
+                </button>
+                <button type="button" class="option-btn" data-hero-option="correct">
+                  Té <strong>254 hosts útils</strong>: cal restar l'adreça de xarxa i la de broadcast.
+                </button>
+                <button type="button" class="option-btn" data-hero-option="wrong-2">
+                  No hi ha cap error, 256 són tots els equips que s'hi poden connectar.
+                </button>
+              </fieldset>
+              <div id="hero-result" class="result-banner" aria-live="polite" hidden></div>
+            </div>
+
+            <div class="pillar-footer">
+              <a href="#reptes" class="text-link">Més reptes de totes les assignatures →</a>
+            </div>
+          </article>
+
+          <!-- 3. Tallers entre iguals (verd suau) -->
+          <article class="pillar-card pillar-workshops">
+            <div class="pillar-header">
+              <span class="pillar-badge badge-green">Presencials · 1 h</span>
+              <h2>Tallers entre iguals</h2>
+            </div>
+            <p class="pillar-lead">
+              Alumnes de cicles fan tallers d'<strong>1 hora</strong> a les aules d'<strong>ESO i batxillerat</strong>.
+            </p>
+            <ul class="workshop-highlights">
+              <li>Sense xerrades avorrides: 100 % pràctic</li>
+              <li>De joves per a joves, amb casos reals</li>
+              <li>Adaptat a les assignatures del centre</li>
+            </ul>
+            <div class="pillar-footer">
+              <button
+                type="button"
+                class="btn btn-workshop"
+                data-open-workshop-modal
+                command="show-modal"
+                commandfor="workshop-dialog"
+              >
+                Demana un taller
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Flux de 4 passos de la maqueta: Com funciona un taller -->
+        <div class="workshop-flow" aria-labelledby="flow-title">
+          <div class="flow-header">
+            <h2 id="flow-title">Com funciona un taller:</h2>
+            <p class="flow-note">Durada total: 1 hora a l'aula · Clica qualsevol pas per veure què hi fem</p>
+          </div>
+
+          <ol class="flow-steps" role="list">
+            <li>
+              <button type="button" class="flow-step is-active" data-step="1" aria-pressed="true">
+                <span class="step-num">1</span>
+                <span class="step-label">Explicació <small>(10 min)</small></span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-step" data-step="2" aria-pressed="false">
+                <span class="step-num">2</span>
+                <span class="step-label">Repte en parella</span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-step" data-step="3" aria-pressed="false">
+                <span class="step-num">3</span>
+                <span class="step-label">Posada en comú</span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-step" data-step="4" aria-pressed="false">
+                <span class="step-num">4</span>
+                <span class="step-label">Guia per a casa</span>
+              </button>
+            </li>
+          </ol>
+
+          <div id="flow-detail" class="flow-detail" aria-live="polite">
+            <p><strong>1. Explicació (10 min):</strong> Sense sermons ni prohibicions. Mostrem exemples reals on la IA «sona molt bé» però s'inventa dades, i ensenyem 3 regles bàsiques per fer bones preguntes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 1: GUIES DE PROMPTS -->
+    <section id="guies" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Secció 1 · Guies</span>
+          <h2>Guies de prompts per estudiar de debò</h2>
+          <p>Copia una plantilla, enganxa-la a ChatGPT, Gemini o Claude i adapta el text entre claudàtors. L'objectiu és que pensis tu, no la màquina.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtra les guies per objectiu">
+          <button type="button" class="filter-btn is-active" data-guide-filter="tots" aria-pressed="true">Totes</button>
+          <button type="button" class="filter-btn" data-guide-filter="entendre" aria-pressed="false">Entendre temari</button>
+          <button type="button" class="filter-btn" data-guide-filter="examen" aria-pressed="false">Preparar exàmens</button>
+          <button type="button" class="filter-btn" data-guide-filter="revisar" aria-pressed="false">Revisar i programar</button>
+        </div>
+
+        <div class="guides-grid" id="guides-grid">
+          <article class="guide-card" data-category="entendre">
+            <div class="guide-meta">
+              <span class="tag tag-blue">Entendre temari</span>
+              <span class="subject-hint">Filosofia · Naturals · Història</span>
+            </div>
+            <h3>«Explica-m'ho pas a pas»</h3>
+            <p class="guide-desc">Ideal quan un text o exercici no s'entén. Evita que et faci la feina i t'ajuda a comprendre la base.</p>
+            <div class="prompt-box">
+              <p id="prompt-1">«Actua com un company de curs superior. Explica'm [concepte o text de filosofia/ciències] pas a pas, amb llenguatge senzill i un exemple quotidià. Al final, fes-me 2 preguntes per comprovar si ho he entès.»</p>
+            </div>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy-target="prompt-1">Copia el prompt</button>
+          </article>
+
+          <article class="guide-card" data-category="examen">
+            <div class="guide-meta">
+              <span class="tag tag-amber">Preparar exàmens</span>
+              <span class="subject-hint">Batxillerat · Selectivitat · ESO</span>
+            </div>
+            <h3>«Fes-me preguntes»</h3>
+            <p class="guide-desc">Converteix els teus apunts en un simulacre d'examen abans de la prova, quan a l'aula no hi haurà ChatGPT.</p>
+            <div class="prompt-box">
+              <p id="prompt-2">«Et passo els meus apunts de [assignatura]. Fes-me 5 preguntes tipus examen, d'una en una. No em donis la solució fins que jo respongui, i després digues-me què em falta millorar segons els meus apunts.»</p>
+            </div>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy-target="prompt-2">Copia el prompt</button>
+          </article>
+
+          <article class="guide-card" data-category="revisar">
+            <div class="guide-meta">
+              <span class="tag tag-green">Revisar i programar</span>
+              <span class="subject-hint">Llengües · Cicles · Programació</span>
+            </div>
+            <h3>«Corregeix sense donar la resposta»</h3>
+            <p class="guide-desc">En lloc de reescriure la redacció o arreglar el codi de cop, et guia amb pistes perquè ho sàpigues explicar.</p>
+            <div class="prompt-box">
+              <p id="prompt-3">«Revisa aquesta redacció / aquest codi de [llenguatge]. Indica'm on hi ha errors lògics, de sintaxi o d'expressió, però NO ho reescriguis ni em donis la solució directa: dona'm pistes per corregir-ho jo mateix/a.»</p>
+            </div>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy-target="prompt-3">Copia el prompt</button>
+          </article>
+
+          <article class="guide-card" data-category="revisar">
+            <div class="guide-meta">
+              <span class="tag tag-slate">Sentit crític</span>
+              <span class="subject-hint">ASIX · SMX · DAW · Totes</span>
+            </div>
+            <h3>«Comprova abans de fiar-te'n»</h3>
+            <p class="guide-desc">Regla d'or de PromptLab: que una resposta soni bé no vol dir que sigui certa. Verifica-la sempre.</p>
+            <ul class="check-list">
+              <li>Contrasta dates, cites i definicions amb el llibre o apunts de classe.</li>
+              <li>En informàtica, prova sempre les ordres de Linux o el codi en una màquina virtual.</li>
+              <li>Demana a la IA: <em>«Quines fonts fas servir i en què podries estar equivocant-te?»</em></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 2: REPTES INTERACTIUS (TROBA L'ERROR A LA IA) -->
+    <section id="reptes" class="content-section">
+      <div class="container">
+        <div class="section-header header-with-score">
+          <div>
+            <span class="section-eyebrow">Secció 2 · Reptes interactius</span>
+            <h2>Troba l'error a la IA</h2>
+            <p>Reptes curts amb errors reals que cometen les IA en diferents assignatures. Entrena el sentit crític i suma punts!</p>
+          </div>
+          <div class="scoreboard" aria-live="polite">
+            <div class="score-item">
+              <span class="score-label">Punts</span>
+              <span class="score-value" id="score-points">0</span>
+            </div>
+            <div class="score-divider" aria-hidden="true"></div>
+            <div class="score-item">
+              <span class="score-label">Superats</span>
+              <span class="score-value"><span id="score-solved">0</span>/<span id="score-total">6</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filtra els reptes per àmbit">
+          <button type="button" class="filter-btn is-active" data-challenge-filter="tots" aria-pressed="true">Totes les assignatures (6)</button>
+          <button type="button" class="filter-btn" data-challenge-filter="informatica" aria-pressed="false">Informàtica i cicles</button>
+          <button type="button" class="filter-btn" data-challenge-filter="batxillerat" aria-pressed="false">Batxillerat</button>
+          <button type="button" class="filter-btn" data-challenge-filter="eso" aria-pressed="false">ESO</button>
+        </div>
+
+        <div class="challenge-arena">
+          <aside class="challenge-list-wrap" aria-label="Llista de reptes">
+            <ul id="challenge-list" class="challenge-list" role="list"></ul>
+          </aside>
+
+          <div class="challenge-stage" id="challenge-stage" aria-live="polite">
+            <!-- Contingut renderitzat per app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 3: TALLERS ENTRE IGUALS -->
+    <section id="tallers" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Secció 3 · Tallers presencials</span>
+          <h2>Tallers d'1 hora fets per estudiants de cicles</h2>
+          <p>Sense xerrades llargues de tutoria. Els alumnes escolten més quan ho explica algú de la seva edat amb reptes pràctics i reals.</p>
+        </div>
+
+        <div class="workshops-layout">
+          <div class="workshop-details-card">
+            <h3>Què inclou cada sessió?</h3>
+            <dl class="specs-list">
+              <div>
+                <dt>Adreçat a</dt>
+                <dd>Alumnat d'ESO, batxillerat i cicles (14 a 20 anys)</dd>
+              </div>
+              <div>
+                <dt>Format i durada</dt>
+                <dd>Presencial a l'aula, 1 hora (dinàmica pràctica en parelles)</dd>
+              </div>
+              <div>
+                <dt>Qui ho imparteix</dt>
+                <dd>Alumnes de cicles formatius d'informàtica (ASIX / DAW / SMX)</dd>
+              </div>
+              <div>
+                <dt>Cost orientatiu per al centre o AMPA</dt>
+                <dd>50 – 80 € per taller (la web amb guies i reptes és 100 % gratuïta)</dd>
+              </div>
+              <div>
+                <dt>Opció per a famílies (AMPA)</dt>
+                <dd>Sessió curta i pràctica perquè mares i pares sàpiguen com acompanyar els fills a casa</dd>
+              </div>
+            </dl>
+
+            <div class="workshop-cta-row">
+              <button
+                type="button"
+                class="btn btn-workshop"
+                data-open-workshop-modal
+                command="show-modal"
+                commandfor="workshop-dialog"
+              >
+                Demana un taller per al teu centre
+              </button>
+            </div>
+          </div>
+
+          <div class="validation-card">
+            <h3>Per què funciona aquest format?</h3>
+            <p class="validation-intro">Dades reals recollides en la validació del projecte PromptLab:</p>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-num">83,3 %</span>
+                <span class="stat-label">dels joves de 16 a 24 anys ja fan servir IA generativa <small>(INE, 2026)</small></span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">2,3 / 5</span>
+                <span class="stat-label">aprenentatge percebut quan es fa un treball copiant de la IA</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">4,1 / 5</span>
+                <span class="stat-label">interès mitjà per un taller pràctic fet per altres estudiants</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">26 %</span>
+                <span class="stat-label">dels treballadors a Catalunya tenen alta exposició laboral a la IA <small>(Cambra de Comerç)</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓ 4: PROFESSORAT -->
+    <section id="professorat" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Secció 4 · Professorat</span>
+          <h2>Recursos gratuïts per treballar la IA a classe</h2>
+          <p>En lloc de corregir màquines o prohibir la IA sense èxit, oferim dinàmiques llestes per aplicar a l'aula i treballar la competència digital.</p>
+        </div>
+
+        <div class="teachers-grid">
+          <article class="teacher-card">
+            <h3>1. Audita la IA (20 min a l'aula)</h3>
+            <p>Projecta una resposta generada per IA amb 2 errors amagats de la teva assignatura. L'alumnat, per parelles i sense pantalla, ha de trobar els errors amb els apunts i justificar-los per escrit.</p>
+            <span class="teacher-tag">Funciona en qualsevol matèria</span>
+          </article>
+
+          <article class="teacher-card">
+            <h3>2. Entrega + defensa oral de 2 minuts</h3>
+            <p>Permet l'ús de la IA com a esborrany o tutor, però demana que l'alumne entregui el registre de prompts i respongui a 2 preguntes orals ràpides sobre el que ha escrit.</p>
+            <span class="teacher-tag">Evita el «copia sense llegir»</span>
+          </article>
+
+          <article class="teacher-card">
+            <h3>3. Activitats a mà i en procés</h3>
+            <p>Mapes conceptuals fets a classe, comparatives entre el text propi i el de la IA, o proves en màquina virtual on cal demostrar per què una comanda funciona o falla.</p>
+            <span class="teacher-tag">Proposta sorgida del professorat</span>
+          </article>
+        </div>
+
+        <div class="faq-wrap">
+          <h3>Preguntes freqüents per a centres i docents</h3>
+          <section aria-label="Preguntes freqüents del professorat">
+            <details name="faq-prof" class="faq-item">
+              <summary>El contingut de la web té algun cost per al professorat o l'alumnat?</summary>
+              <p>No. Totes les guies de prompts, els reptes interactius i les dinàmiques d'aula de <strong>promptlab.cat</strong> són completament gratuïts i en català.</p>
+            </details>
+            <details name="faq-prof" class="faq-item">
+              <summary>Els tallers promouen fer servir la IA per fer els deures?</summary>
+              <p>Al contrari: demostrem a l'alumnat amb exemples pràctics per què copiar de la IA els fa suspendre exàmens i els ensenyem a usar-la com a tutor que pregunta i dona pistes.</p>
+            </details>
+            <details name="faq-prof" class="faq-item">
+              <summary>També feu xerrades per a famílies a través de l'AMPA?</summary>
+              <p>Sí! Oferim una sessió curta de 45 minuts pensada per a mares i pares perquè entenguin com fan servir la IA els seus fills i com acompanyar-los sense necessitat de saber d'informàtica.</p>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>PromptLab</strong> · promptlab.cat</p>
+        <p class="footer-copy">Prototip web de la Part 3 — RA4 A2 Fase 2 · 1710 IPO2 Itinerari personal per a l'ocupabilitat II</p>
+      </div>
+      <p class="footer-authors">Projecte creat per <strong>Erik Dellà</strong> i <strong>Danel González Bogaz</strong></p>
+    </div>
+  </footer>
+
+  <!-- Regió live per a notificacions (ex. prompt copiat) -->
+  <div id="toast-announcer" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MODAL NATIU <dialog> PER DEMANAR UN TALLER -->
+  <dialog id="workshop-dialog" class="modal-dialog" closedby="any" aria-labelledby="workshop-dialog-title">
+    <div class="modal-header">
+      <h1 id="workshop-dialog-title">Demana un taller de PromptLab</h1>
+      <button type="button" class="icon-close-btn" id="close-workshop-dialog" aria-label="Tanca el formulari">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <p class="modal-intro">
+      Omple aquestes dades i ens posarem en contacte amb el centre o l'AMPA per concretar data, nivell i assignatures.
+    </p>
+
+    <form id="workshop-form" class="modal-form" novalidate>
+      <div class="form-field">
+        <label for="centre-nom">Nom del centre educatiu o AMPA</label>
+        <input id="centre-nom" name="centre" type="text" autocomplete="organization" placeholder="Ex: Institut Exemple" required autofocus>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="contacte-nom">Persona de contacte</label>
+          <input id="contacte-nom" name="nom" type="text" autocomplete="name" placeholder="Nom i cognoms" required>
+        </div>
+        <div class="form-field">
+          <label for="contacte-email">Correu electrònic</label>
+          <input id="contacte-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="nom@institut.cat" required>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="taller-public">Públic destinatari</label>
+          <select id="taller-public" name="public" required>
+            <option value="">Selecciona una opció</option>
+            <option value="ESO (3r i 4t)">ESO (3r i 4t)</option>
+            <option value="Batxillerat (1r i 2n)">Batxillerat (1r i 2n)</option>
+            <option value="Cicles formatius (CFGM / CFGS)">Cicles formatius (CFGM / CFGS)</option>
+            <option value="Famílies (AMPA)">Famílies (AMPA)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="taller-grups">Nombre de grups (1 h / grup)</label>
+          <input id="taller-grups" name="grups" type="number" min="1" max="12" value="2" required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="taller-notes">Assignatures o comentaris (opcional)</label>
+        <span id="taller-notes-hint" class="field-hint">Ex: volem incloure reptes de filosofia, tecnologia i llengua catalana.</span>
+        <textarea id="taller-notes" name="notes" rows="3" aria-describedby="taller-notes-hint"></textarea>
+      </div>
+
+      <p id="workshop-form-error" class="form-error" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancel-workshop-dialog">Cancel·la</button>
+        <button type="submit" class="btn btn-workshop">Envia la sol·licitud</button>
+      </div>
+    </form>
+
+    <div id="workshop-success" class="modal-success" hidden>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2>Sol·licitud registrada!</h2>
+      <p id="workshop-success-summary"></p>
+      <p class="success-note">Això és un prototip interactiu de <strong>PromptLab</strong>: en la versió publicada s'enviaria automàticament un correu de confirmació al centre.</p>
+      <form method="dialog">
+        <button type="submit" value="done" class="btn btn-primary">Torna a la web</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
